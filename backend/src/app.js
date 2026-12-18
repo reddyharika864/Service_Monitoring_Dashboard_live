@@ -8,6 +8,7 @@ import { buildInsights, filterRecords, getSummaryWithComparison } from './calcul
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const sourcePath = path.join(here, '../data/service-usage.json');
+const clientBuildPath = path.resolve(here, '../../dist');
 let data;
 try { data = normalizeUsageData(JSON.parse(fs.readFileSync(sourcePath, 'utf8'))); }
 catch { data = normalizeUsageData(null); }
@@ -31,6 +32,11 @@ app.get('/api/usage', validateQuery, (req, res) => res.json({ records: filterRec
 app.get('/api/usage/summary', validateQuery, (req, res) => res.json(getSummaryWithComparison(data.cleanedRecords, filters(req))));
 app.get('/api/usage/insights', validateQuery, (req, res) => res.json({ insights: buildInsights(filterRecords(data.cleanedRecords, filters(req))) }));
 app.get('/api/usage/data-quality', (_req, res) => res.json(data));
+app.use(express.static(clientBuildPath));
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) return next();
+  res.sendFile(path.join(clientBuildPath, 'index.html'), (error) => { if (error) next(); });
+});
 app.use((_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
 app.use((err, _req, res, _next) => { res.status(500).json({ error: 'An unexpected server error occurred.' }); });
 

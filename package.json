@@ -7,6 +7,7 @@
     "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "node --watch backend/src/server.js",
     "dev:web": "vite --host 0.0.0.0",
+    "start": "node backend/src/server.js",
     "build": "vite build",
     "test": "node --test tests/native.test.js && vitest run tests/data.test.js tests/api.test.js"
   },

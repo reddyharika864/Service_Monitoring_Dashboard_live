@@ -20,7 +20,16 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). The API listens on port 3001. For a production bundle use `npm run build`; run the API separately with `node backend/src/server.js`.
+Open [http://localhost:5173](http://localhost:5173). The API listens on port 3001. For production, `npm run build` creates the frontend bundle and `npm start` serves both the bundle and API from the port supplied in `PORT` (3001 locally if unset).
+
+### Render web service
+
+Configure the existing Render Web Service with:
+
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+
+The start process binds to `0.0.0.0` and Render’s `PORT`, serves `dist/`, and handles `/api/*` routes. Do not use `npm run build` as the start command: building is a finite task that exits and does not open a web port.
 
 ## Project layout
 
@@ -82,4 +91,4 @@ Tests use Node’s built-in runner for core normalization and Vitest with Supert
 
 This is a static snapshot, not a live telemetry collector; insights evaluate the latest available records and simple documented thresholds. If given more time, I would add rolling baseline trend rules and an explicit alert history so a lead can distinguish a new regression from a sustained condition.
 
-The provided dataset was supplied for this assignment and is included as the application’s local fixture. No credentials, employer code, or secrets are required. The workspace was initially empty and had no Git repository, so this implementation is prepared locally; no public GitHub repository has been created or published.
+The provided dataset was supplied for this assignment and is included as the application’s local fixture. No credentials, employer code, or secrets are required.
